@@ -54,7 +54,7 @@
 	  gap = 0;
 	};
 	nix-logo-anarchy = mkLogo' {
-	  colors = [ "#000000" "#FF111111" "#000000" "#FF111111" "#000000" "#FF1111" ];
+	  colors = [ "#000000" "#FF1111" "#000000" "#FF1111" "#000000" "#FF1111" ];
 	};
 	# nix-logo-old = mkLogo' { }; # todo, as close as possible to old
       }
