@@ -4,7 +4,6 @@
   thickness ? 1,
   colors ? [ "#5277C3" "#7EBAE4" "#5277C3" "#7EBAE4" "#5277C3" "#7EBAE4" ],
   neck ? 4,
-  pad ? 0,
   ...
 }:
 let
@@ -95,7 +94,7 @@ let
       minY = builtins.foldl' min 0.0 ys;
       maxY = builtins.foldl' max 0.0 ys;
     in
-    "${toString (minX - pad)} ${toString (minY - pad)} ${toString (maxX - minX + 2 * pad)} ${toString (maxY - minY + 2 * pad)}"
+    "${toString minX} ${toString minY} ${toString (maxX - minX)} ${toString (maxY - minY)}"
   ;
   pointsToString = (
     points:

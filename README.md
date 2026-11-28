@@ -19,7 +19,6 @@ This flake outputs the following functions, each taking as input an attrset of o
 | colors     | colors of each lambda, starting from the upright lambda, then counterclockwise               | list of strings (hex color values) |
 | neck       | length of the "neck" of the lambda                                                           | float                              |
 | resolution | value which must produce an integer when multiplied with each `gap`, `thickness`, and `neck` | integer                            |
-| pad        | pad between the logo and the edges of the SVG bounding box                                   | float                              |
 
 
 ## packages
@@ -33,7 +32,7 @@ Run `nix build .#$VARIATION` to build one of the following pre-configured variat
 | `$VARIATION`          | Description                       |
 |-----------------------|-----------------------------------|
 | `nix-logo`            | default                           |
-| `nix-logo-nogap`      | with no gaps between lambdas      |
+| `nix-logo-nogap`      | no gaps between lambdas           |
 | `nix-logo-black`      | in black                          |
 | `nix-logo-white`      | in white                          |
 | `nix-logo-pride`      | with pride colors                 |
@@ -68,7 +67,7 @@ outputs = { nix-logo, ... }: {
     gap = 0.5;
     colors = [ "#fb4934" "#b8bb26" "#fabd2f" "#83a598" "#d3869b" "#8ec07c" ];
   };
-  my-svg = nix-logo.lib.mkSvg { gap = 0.125; };
+  my-svg = nix-logo.lib.mkSvg { gap = 0.125; neck = 8; };
 };
 ```
 
