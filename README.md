@@ -23,11 +23,11 @@ This flake outputs the following functions, each taking as input an attrset of o
 
 ## packages
 
-`nix build` builds the default package, and symlinks the result at `./result`.
+`nix build github:zmberber/nix-logo` builds the default package, and symlinks the result at `./result`.
 
 ### Variations
 
-Run `nix build .#$VARIATION` to build one of the following pre-configured variations:
+Run `nix build github:zmberber/nix-logo#$VARIATION` to build one of the following pre-configured variations:
 
 | `$VARIATION`          | Description                       |
 |-----------------------|-----------------------------------|
@@ -45,13 +45,13 @@ Run `nix build .#$VARIATION` to build one of the following pre-configured variat
 ### Package
 
 ```sh
-nix build -f package.nix --argstr system x86_64-linux --arg gap 0.5 --arg colors '[ "#fb4934" "#b8bb26" "#fabd2f" "#83a598" "#d3869b" "#8ec07c" ]'
+nix build --impure --expr '(builtins.getFlake "github:zmberber/nix-logo").lib.mkLogo { system = "x86_64-linux"; gap = 0.5; colors = [ "#fb4934" "#b8bb26" "#fabd2f" "#83a598" "#d3869b" "#8ec07c" ]; }'
 ```
 
 ### To stdout
 
 ```sh
-nix eval --impure --raw --expr 'import ./svg.nix { gap = 0.5; colors = [ "#fb4934" "#b8bb26" "#fabd2f" "#83a598" "#d3869b" "#8ec07c" ]; }'
+nix eval --raw github:zmberber/nix-logo#lib.mkSvg --apply 'f: f { gap = 0.5; colors = [ "#fb4934" "#b8bb26" "#fabd2f" "#83a598" "#d3869b" "#8ec07c" ]; }'
 ```
 
 ### Flake
