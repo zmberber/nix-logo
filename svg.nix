@@ -39,8 +39,8 @@ let
       fuss = scale 4 mJ;
     in
     [
-      (plus (plus kopf J) (scale (thickness + gap) mK))
-      (plus (plus kopf mJ) (scale (thickness + gap) mK))
+      (plus (plus kopf (scale thickness J)) (scale (thickness + gap) mK))
+      (plus (plus kopf (scale thickness mJ)) (scale (thickness + gap) mK))
       (plus torso (scale thickness mI))
       (plus fuss (scale thickness K))
       fuss
